@@ -182,7 +182,34 @@ ul { margin: 0; padding: 0; list-style: none; }
     gap: 24px;
     height: 68px;
 }
+/* ----------MANUEL---------- */
 
+/* Botones de acción del encabezado */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header-actions .boton {
+    text-align: center;
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.header-actions .boton:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+.header-actions .boton:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+}
+
+/* ----------MANUEL---------- */
 .brand img { height: 36px; width: auto; }
 
 .main-nav { margin-left: auto; }
