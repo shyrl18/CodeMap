@@ -146,16 +146,12 @@ ul { margin: 0; padding: 0; list-style: none; }
     box-shadow: 0 6px 16px rgba(251, 184, 150, .35);
 }
 .boton-primario:hover { background: var(--durazno-hover); color: var(--pizarra); }
-
-/* Botón secundario: borde verde */
 .boton-secundario {
     background: transparent;
     color: var(--pizarra);
     border-color: var(--verde);
 }
 .boton-secundario:hover { background: var(--verde-suave); color: var(--pizarra); }
-
-/* Botón sobre fondos oscuros / verdes (mismo durazno) */
 .boton-claro {
     background: var(--durazno);
     color: var(--pizarra);
@@ -182,8 +178,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     gap: 24px;
     height: 68px;
 }
-/* ----------MANUEL---------- */
-
 /* Botones de acción del encabezado */
 .header-actions {
     display: flex;
@@ -208,8 +202,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     outline: 3px solid var(--verde);
     outline-offset: 3px;
 }
-
-/* ----------MANUEL---------- */
 .brand img { height: 36px; width: auto; }
 
 .main-nav { margin-left: auto; }
@@ -393,8 +385,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 	font-weight: 700;
 	white-space: nowrap;
 }
-
-/* En pantallas pequeñas se apilan en 1 columna */
 @media (max-width: 768px) {
 	.demo-videos {
 		grid-template-columns: 1fr;
@@ -480,7 +470,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     border-radius: 50%;
     display: inline-block;
 }
-/* Mismos tonos que los círculos del mapa de la app: verde, arena y rosa */
 .dot-bajo { background: #5DBB97; }
 .dot-medio { background: #C9A27E; }
 .dot-alto { background: #E38C93; }
