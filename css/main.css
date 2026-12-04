@@ -686,7 +686,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-links a:hover { color: var(--verde); }
 .footer-copy { font-size: 13px; color: var(--muted); }
 
-/* ----------JOSEMANUEL------- */
 
 /* ---------- Formulario de contacto ---------- */
 .muni-form {
@@ -723,7 +722,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .form-msg { font-size: 15px; font-weight: 600; }
 .form-msg.error { color: #FBB8BE; }
 .form-msg.ok { color: #7FD1AE; }
-/* ----------JOSEMANUEL------- */
 
 /* ==========================================================================
    Responsive
