@@ -686,6 +686,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-links a:hover { color: var(--verde); }
 .footer-copy { font-size: 13px; color: var(--muted); }
 
+/* ----------JOSEMANUEL------- */
 
 /* ---------- Formulario de contacto ---------- */
 .muni-form {
@@ -693,16 +694,13 @@ ul { margin: 0; padding: 0; list-style: none; }
     flex-direction: column;
     gap: 8px;
 }
-.campo-fila {
+.campo-grupo {
 	display: flex;
-	flex-direction: row;
-	align-items: center;
+	flex-direction: column;
 	gap: 8px;
+	width: 100%;
 }
 
-.campo-fila-msg {
-	align-items: flex-end;
-}
 .campo-label {
     font-size: 14px;
     font-weight: 600;
@@ -731,6 +729,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .form-msg { font-size: 15px; font-weight: 600; }
 .form-msg.error { color: #FBB8BE; }
 .form-msg.ok { color: #7FD1AE; }
+/* ----------JOSEMANUEL------- */
 
 /* ==========================================================================
    Responsive
