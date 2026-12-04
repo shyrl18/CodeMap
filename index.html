@@ -44,6 +44,9 @@
 	11. Footer
 -->
 
+<script src="js/main.js"></script>	
+
+	
 <body>
 
 	<!-- Íconos (sprite SVG, sin dependencias externas) -->
@@ -285,7 +288,19 @@
 							y ayudar a priorizar las zonas que más lo necesitan.
 						</p>
 						<!-- TODO: reemplazar por el correo o formulario de contacto real -->
-						<a href="mailto:hola@sonomapa.pe" class="boton boton-claro">Conversemos</a>
+						<form class="muni-form" onsubmit="enviarContacto(event)" novalidate>
+							<label for="cNombre" class="campo-label">Municipalidad o entidad</label>
+							<input type="text" id="cNombre" class="campo" placeholder="Ej: Municipalidad de Miraflores">
+
+							<label for="cCorreo" class="campo-label">Correo de contacto</label>
+							<input type="email" id="cCorreo" class="campo" placeholder="nombre@municipalidad.gob.pe">
+
+							<label for="cMensaje" class="campo-label">Mensaje</label>
+							<textarea id="cMensaje" class="campo" rows="3" placeholder="Cuéntanos qué zonas te interesan"></textarea>
+
+							<button type="submit" class="boton boton-claro">Conversemos</button>
+							<p id="mensajeForm" class="form-msg" aria-live="polite"></p>
+						</form>
 					</div>
 
 					<ul class="muni-list">
