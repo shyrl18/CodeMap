@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 	<meta charset="utf-8">
@@ -7,6 +7,8 @@
 	<meta name="description" content="SonoMapa es el mapa colaborativo del ruido en Lima. Consulta el nivel de ruido de calles, rutas y lugares antes de llegar, con mediciones de la comunidad.">
 	<meta name="author" content="SonoMapa">
 	<meta name="theme-color" content="#2F7A5D">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+
 
 	<meta property="og:title" content="SonoMapa · Sabe cuánto ruido hay antes de llegar">
 	<meta property="og:description" content="Mapa colaborativo del ruido en Lima. Elige por dónde caminar y dónde estudiar.">
@@ -44,6 +46,9 @@
 	11. Footer
 -->
 
+<script src="js/main.js"></script>	
+
+	
 <body>
 
 	<!-- Íconos (sprite SVG, sin dependencias externas) -->
@@ -75,15 +80,24 @@
 					<li><a href="#segmentos">Para quién</a></li>
 					<li><a href="#municipalidad">Municipalidades</a></li>
 					<li><a href="#equipo">Equipo</a></li>
+					<li><a href="#faq">Preguntas</a></li>
 				</ul>
 			</nav>
 
-			<a href="#descargar" class="boton boton-primario boton-sm">Descargar app</a>
-		</div>
-	</header>
-
-	<main>
-
+			
+<!-- Botones de accion -->
+<div class="header-actions">
+    <a href="#descargar" class="boton boton-primario boton-sm">
+        Descargar app
+    </a>
+    <a class="boton boton-secundario boton-sm">
+        Registro
+    </a>
+</div>
+			
+ </div>
+    </header>
+    <main>
 		<!-- 02. PROPUESTA DE VALOR -->
 		<section class="propuesta">
 			<div class="container">
@@ -127,20 +141,13 @@
 				<div class="stats-grid">
 					<div class="stat-card">
 						<div class="stat-number">90%+</div>
-						<p class="stat-text">de los puntos monitoreados por el OEFA en Lima superan el estándar de ruido (PUCP, 2024)</p>
+						<p class="stat-text">de los puntos monitoreados por el OEFA en Lima superan el estándar de ruido (<a href="https://www.pucp.edu.pe/climadecambios/noticias/la-contaminacion-sonora-y-su-impacto-en-el-peru/" target="_blank" rel="noopener">OEFA 2015, vía PUCP 2024</a>)</p>
 					</div>
 
 					<div class="stat-card">
 						<div class="stat-number">10</div>
-						<p class="stat-text">puntos críticos de Lima superan los 80 dBA de forma continua (PUCP, 2024)</p>
+						<p class="stat-text">de los 224 puntos medidos en Lima superan los 80 dBA de forma continua (<a href="https://www.pucp.edu.pe/climadecambios/noticias/la-contaminacion-sonora-y-su-impacto-en-el-peru/" target="_blank" rel="noopener">OEFA 2015, vía PUCP 2024</a>)</p>
 					</div>
-
-					<div class="stat-card">
-						<div class="stat-number">3 de 3</div>
-						<p class="stat-text">estudiantes que entrevistamos tuvieron que cambiar de lugar de estudio por el ruido</p>
-					</div>
-				</div>
-
 			</div>
 		</section>
 
@@ -171,6 +178,36 @@
 						<h3 class="step-card-title">Aporta</h3>
 						<p class="step-text">Mide 30 segundos con tu celular y ayuda a que el mapa esté al día.</p>
 					</div>
+					
+				</div>
+					<div class="demo-videos" aria-label="Demostración en YouTube para iOS y Android">
+					<article class="demo-video-card">
+						<h3 class="demo-video-title">Versión iOS</h3>
+						<p class="demo-video-text">Recorrido de consulta de ruido, rutas y aportes desde iPhone.</p>
+						<a
+							href="https://youtu.be/BH35lqTIlNc"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="video-preview-link video-preview-ios"		
+							aria-label="Ver demostración de SonoMapa versión iOS en YouTube">
+							<img src="images/IM4.png" alt="Vista previa de SonoMapa versión iOS">
+							<span class="video-play-badge">▶ Ver video </span>
+						</a>
+					</article>
+
+					<article class="demo-video-card">
+						<h3 class="demo-video-title">Versión Android</h3>
+						<p class="demo-video-text">Flujo de exploración en el mapa, medición rápida y navegación en Android.</p>
+						<a
+							href="https://youtu.be/V0C0SIwVizs"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="video-preview-link"
+							aria-label="Ver demostración de SonoMapa versión Android en YouTube">
+							<img src="images/IM1.png" alt="Vista previa de SonoMapa versión Android">
+							<span class="video-play-badge">▶ Ver video </span>
+						</a>
+					</article>
 				</div>
 
 			</div>
@@ -285,7 +322,19 @@
 							y ayudar a priorizar las zonas que más lo necesitan.
 						</p>
 						<!-- TODO: reemplazar por el correo o formulario de contacto real -->
-						<a href="mailto:hola@sonomapa.pe" class="boton boton-claro">Conversemos</a>
+						<form class="muni-form" onsubmit="enviarContacto(event)" novalidate>
+							<label for="cNombre" class="campo-label">Municipalidad o entidad</label>
+							<input type="text" id="cNombre" class="campo" placeholder="Ej: Municipalidad de Miraflores">
+
+							<label for="cCorreo" class="campo-label">Correo de contacto</label>
+							<input type="email" id="cCorreo" class="campo" placeholder="nombre@municipalidad.gob.pe">
+
+							<label for="cMensaje" class="campo-label">Mensaje</label>
+							<textarea id="cMensaje" class="campo" rows="3" placeholder="Cuéntanos qué zonas te interesan"></textarea>
+
+							<button type="submit" class="boton boton-claro">Conversemos</button>
+							<p id="mensajeForm" class="form-msg" aria-live="polite"></p>
+						</form>
 					</div>
 
 					<ul class="muni-list">
@@ -325,40 +374,55 @@
 					<h2 class="section-title">Las personas detrás de SonoMapa</h2>
 				</div>
 
-				<!-- TODO: reemplazar iniciales por <img src="images/nombre.jpg" alt="Nombre"> y completar nombres/roles reales -->
 				<div class="team-grid">
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N1</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N2</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N3</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N4</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N5</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-                    <article class="team-card">
-                        <div class="team-avatar" aria-hidden="true">N6</div>
-                        <h3 class="team-name">Nombre Apellido</h3>
-                        <p class="team-role">Rol en el proyecto</p>
-                    </article>
-				</div>
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/jc.png" alt="Foto de Jack Calsin">
+						</div>
+						<h3 class="team-name">Jack Calsin</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
 
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/jm.png" alt="Foto de Josemanuel López">
+						</div>
+						<h3 class="team-name">Josemanuel López</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
+
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/sa.png" alt="Foto de Sheila Angeles">
+						</div>
+						<h3 class="team-name">Sheila Angeles</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
+
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/ac.png" alt="Foto de Aaron Chipana">
+						</div>
+						<h3 class="team-name">Aaron Chipana</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
+
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/mr.png" alt="Foto de Manuel Razuri">
+						</div>
+						<h3 class="team-name">Manuel Razuri</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
+
+					<article class="team-card">
+						<div class="team-avatar">
+							<img src="images/sc.png" alt="Foto de Sergio Crisostomo">
+						</div>
+						<h3 class="team-name">Sergio Crisostomo</h3>
+						<p class="team-role">Colaborador</p>
+					</article>
+				</div>
 			</div>
 		</section>
 
@@ -374,33 +438,38 @@
 				<div class="faq-list">
 
 					<details class="faq-item">
-						<summary>¿SonoMapa graba lo que se dice a mi alrededor?</summary>
-						<p>No. La app no graba audio. Solo registra el nivel de ruido del momento en que mides.</p>
-					</details>
+                        <summary>¿SonoMapa graba lo que se dice a mi alrededor?</summary>
+                        <p>No. SonoMapa nunca graba ni guarda audio. El micrófono solo se usa unos segundos para calcular el nivel de ruido en decibeles (dB), y ese número es lo único que se registra. Ninguna conversación sale de tu celular.</p>
+                    </details>
 
-					<details class="faq-item">
-						<summary>¿Mis mediciones son anónimas?</summary>
-						<p>Sí. Las mediciones se aportan de forma anónima y se muestran junto con las de otras personas.</p>
-					</details>
+                    <details class="faq-item">
+                        <summary>¿Mis mediciones son anónimas?</summary>
+                        <p>Sí. Tus mediciones se publican sin tu nombre ni datos personales. En el mapa solo se ve el nivel de ruido, la zona aproximada y la hora, junto con los aportes de otros usuarios.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿De dónde salen las mediciones del mapa?</summary>
+                        <p>Las aportan los propios vecinos desde la app: cada persona mide con el micrófono de su celular en el lugar donde está. SonoMapa agrupa esos datos por zona y horario para mostrar qué tan ruidoso es cada sitio.</p>
+                    </details>
 
 					<details class="faq-item">
 						<summary>¿Cuánto cuesta?</summary>
-						<p>SonoMapa es gratis.</p>
+						<p>Para ciudadanos, SonoMapa es gratis: consultar niveles de ruido y aportar mediciones no tiene costo. Para municipalidades, ofrecemos planes escalables y tarifas manejables según el alcance distrital y los datos requeridos.</p>
 					</details>
 
 					<details class="faq-item">
 						<summary>¿Cuánto demora hacer una medición?</summary>
-						<p>Unos 30 segundos con tu celular. Entre más personas midan, más actualizado está el mapa.</p>
+						<p>Unos 30 segundos con tu celular. Entre más personas midan, más actualizado está el mapa, por eso cada aporte cuenta.</p>
 					</details>
 
 					<details class="faq-item">
 						<summary>¿Hay versión para iPhone?</summary>
-						<p>Por ahora SonoMapa está disponible para Android.</p>
+						<p>Sì. SonoMap tiene versiones Androi y iOs. Puedes descargarla <a href="#descargar">aquí</a>.</p>
 					</details>
 
 					<details class="faq-item">
 						<summary>¿Mi municipalidad puede usar estos datos?</summary>
-						<p>Sí. Ofrecemos datos agregados y anónimos por zona y horario. Escríbenos y conversamos.</p>
+						<p>Sí. Ofrecemos datos agregados y anónimos por zona y horario, que complementan el monitoreo oficial para priorizar las zonas que más lo necesitan. Escríbenos desde la sección <a href="#municipalidad">Municipalidades</a> y conversamos.</p>
 					</details>
 
 				</div>
@@ -408,12 +477,11 @@
 			</div>
 		</section>
 
-		<!-- 10. DESCARGA (CTA FINAL) -->
+	<!-- 10. DESCARGA (CTA FINAL) -->
 		<section id="descargar" class="descargar">
 			<div class="container">
 				<h2>Empieza a elegir lugares tranquilos hoy.</h2>
 				<p>Descarga SonoMapa y consulta el ruido de tu próximo destino antes de salir.</p>
-				<!-- TODO: reemplazar # por el enlace real a Google Play -->
 				<a href="#" class="boton boton-claro">Descargar para Android</a>
 				<p class="text-caption">Gratis · No graba audio · Mediciones anónimas</p>
 			</div>
@@ -438,3 +506,4 @@
 </body>
 
 </html>
+
